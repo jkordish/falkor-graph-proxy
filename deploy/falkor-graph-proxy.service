@@ -1,0 +1,22 @@
+[Unit]
+Description=FalkorDB Graph Proxy
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=falkor-proxy
+Group=falkor-proxy
+WorkingDirectory=/opt/falkor-graph-proxy
+EnvironmentFile=/opt/falkor-graph-proxy/.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node dist/index.js
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target
